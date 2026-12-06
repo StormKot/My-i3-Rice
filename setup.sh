@@ -56,7 +56,7 @@ gaps inner 10
 gaps outer 5
 
 exec_always --no-startup-id killall -q polybar; polybar main &
-exec_always --no-startup-id ~/.fehbg
+exec_always --no-startup-id sh -c '[ -f ~/.fehbg ] && ~/.fehbg || feh --bg-fill ~/Pictures/default_wallpaper.jpg'
 
 bindsym $mod+Return exec --no-startup-id i3-sensible-terminal
 bindsym $mod+q kill
@@ -288,14 +288,19 @@ cat << 'EOF' > ".config/rofi/powermenu.sh"
 #!/usr/bin/env bash
 
 change_wall() {
-    WALL_DIR="$HOME/Pictures"
-    [ -d "$HOME/Wallpapers" ] && WALL_DIR="$HOME/Wallpapers"
-    selected=$(find "$WALL_DIR" -maxdepth 2 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) -printf "%f\n" | sort | rofi -dmenu -p "Обои:" -theme-str "listview { lines: 6; }")
+    # Ищем картинки сразу во всех популярных папках, которые существуют
+    DIRS=""
+    for d in "$HOME/Pictures" "$HOME/Wallpapers" "$HOME/Изображения"; do
+        [ -d "$d" ] && DIRS="$DIRS $d"
+    done
+
+    selected=$(find $DIRS -maxdepth 2 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) -printf "%f\n" 2>/dev/null | sort -u | rofi -dmenu -p "Обои:" -theme-str "listview { lines: 6; }")
     if [ -n "$selected" ]; then
-        full_path=$(find "$WALL_DIR" -maxdepth 2 -name "$selected" | head -n 1)
+        full_path=$(find $DIRS -maxdepth 2 -name "$selected" 2>/dev/null | head -n 1)
         feh --bg-fill "$full_path"
     fi
 }
+
 
 change_appearance() {
     mode=$(echo -e "Темный фон\nСветлый фон\nТолько цвет рамки" | rofi -dmenu -p "Тема:" -theme-str "listview { lines: 3; }")
@@ -370,9 +375,15 @@ fi
 EOF
 
 chmod +x ".config/rofi/powermenu.sh"
-cp ~/My-i3-Rice/default_wallpaper.jpg ~/Pictures
+cp ~/My-i3-Rice/default_wallpaper.jpg ~/Pictures/ 2>/dev/null || true
+
+cat << EOF > ~/.fehbg
+#!/bin/sh
+feh --no-fehbg --bg-fill '$HOME/Pictures/default_wallpaper.jpg'
+EOF
+chmod +x ~/.fehbg
+
 feh --bg-fill ~/Pictures/default_wallpaper.jpg 2>/dev/null || true
 
-echo "Setup is Finised, for restart i3, Super+Shift+R"
-echo "Настройка завершена! Для перезапуска i3, Super+Shift+R"
-
+echo " Setup is Finished! To restart i3, press Super+Shift+R"
+echo " Настройка завершена! Для перезапуска i3 нажмите Super+Shift+R"
