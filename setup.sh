@@ -370,8 +370,8 @@ fi
 EOF
 
 chmod +x ".config/rofi/powermenu.sh"
-cp default_wallpaper.jpg ~/Pictures
-feh --bg-fill ~/Pictures/default_wallpaper.jpg
+cp ~/My-i3-Rice/default_wallpaper.jpg ~/Pictures
+feh --bg-fill ~/Pictures/default_wallpaper.jpg 2>/dev/null || true
 
 echo "Setup is Finised, for restart i3, Super+Shift+R"
 echo "Настройка завершена! Для перезапуска i3, Super+Shift+R"
