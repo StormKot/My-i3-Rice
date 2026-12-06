@@ -370,6 +370,9 @@ fi
 EOF
 
 chmod +x ".config/rofi/powermenu.sh"
-echo "Setup is Finised, for restart i3, Super+Alt+R"
-echo "Настройка завершена! Для перезапуска i3, Super+Alt+R"
+cp default_wallpaper.jpg ~/Pictures
+feh --bg-fill ~/Pictures/default_wallpaper.jpg
+
+echo "Setup is Finised, for restart i3, Super+Shift+R"
+echo "Настройка завершена! Для перезапуска i3, Super+Shift+R"
 
