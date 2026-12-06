@@ -3,7 +3,7 @@
 ![Скриншот](picture2.png)
 ## Установка
 
-1. Установите зависимости (пример для Arch Linux):
+1. Установите зависимости i3 polybar rofi feh fonts-jetbrains-mono(пример для Arch Linux):
 ```bash
 sudo pacman -S i3-wm polybar rofi feh ttf-jetbrains-mono
 ```
